@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Der demografische Wandel – Übungen B2</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f4f7f2;
+      color: #111827;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app {
+      background: #ffffff;
+      max-width: 980px;
+      width: 100%;
+      padding: 22px 20px 26px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #14532d;
+    }
+
+    .brand-subtitle {
+      font-size: 0.85rem;
+      color: #1f2937;
+    }
+
+    .home-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: none;
+      background: #e0f2f1;
+      color: #064e3b;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.08s ease;
+    }
+
+    .home-btn span {
+      font-size: 1rem;
+    }
+
+    .home-btn:hover {
+      background: #b2dfdb;
+    }
+
+    .home-btn:active {
+      transform: scale(0.97);
+    }
+
+    .view {
+      margin-top: 6px;
+    }
+
+    #homeView {
+      display: block;
+    }
+
+    #qaView,
+    #lueckentextView {
+      display: none;
+    }
+
+    .section-header {
+      margin-top: 4px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #14532d;
+      margin-bottom: 3px;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: #1f2937;
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .card {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 16px 16px 18px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border 0.12s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+      border-color: #bbf7d0;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #14532d;
+      margin-bottom: 6px;
+    }
+
+    .card-text {
+      font-size: 0.9rem;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #047857;
+      background: #dcfce7;
+      padding: 3px 9px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    .card-tag span {
+      font-size: 0.9rem;
+    }
+
+    /* Fragerad */
+
+    .wheel-area {
+      margin: 14px 0 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wheel-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 6px solid #16a34a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 30%, #dcfce7, #16a34a);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      text-align: center;
+      padding: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .wheel-circle:hover {
+      transform: scale(1.04);
+    }
+
+    .wheel-circle:active {
+      transform: scale(0.97);
+    }
+
+    .info {
+      font-size: 0.85rem;
+      color: #1f2937;
+      text-align: center;
+    }
+
+    .question-card {
+      background: #f9fafb;
+      border-radius: 14px;
+      padding: 14px 14px 16px;
+      margin-bottom: 12px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: #15803d;
+      background: #dcfce7;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .badge.inactive {
+      color: #374151;
+      background: #e5e7eb;
+    }
+
+    .question-text {
+      font-size: 0.98rem;
+      line-height: 1.4;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .answer-card {
+      background: #ecfdf5;
+      border-radius: 14px;
+      padding: 12px 14px 14px;
+      border: 1px solid #bbf7d0;
+      display: none;
+      margin-bottom: 10px;
+    }
+
+    .answer-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #166534;
+      margin-bottom: 5px;
+    }
+
+    .answer-text {
+      font-size: 0.95rem;
+      line-height: 1.4;
+      color: #111827;
+    }
+
+    .answer-text p {
+      margin-bottom: 6px;
+    }
+
+    .answer-text ul {
+      margin-left: 18px;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .answer-text li {
+      margin-bottom: 2px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: #16a34a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: #15803d;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    /* Lückentext */
+
+    .lueckentext-box {
+      background: #f9fafb;
+      border-radius: 14px;
+      padding: 14px 14px 12px;
+      border: 1px solid #e5e7eb;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: #111827;
+    }
+
+    .gap-select {
+      padding: 2px 4px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      font-size: 0.88rem;
+      margin: 0 2px;
+      max-width: 180px;
+    }
+
+    .gap-wrapper {
+      display: inline-block;
+      margin: 0 1px;
+      padding: 1px 1px;
+      border-radius: 6px;
+    }
+
+    .gap-wrapper.correct {
+      background: #dcfce7;
+      border: 1px solid #22c55e;
+    }
+
+    .gap-wrapper.wrong {
+      background: #fee2e2;
+      border: 1px solid #ef4444;
+    }
+
+    .luecke-label {
+      font-size: 0.78rem;
+      color: #6b7280;
+      margin-right: 2px;
+    }
+
+    .status {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #111827;
+    }
+
+    .status.ok {
+      color: #15803d;
+    }
+
+    .status.bad {
+      color: #b91c1c;
+    }
+
+    .footer {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .app {
+        padding: 18px 14px 22px;
+      }
+
+      .brand-title {
+        font-size: 1.05rem;
+      }
+
+      .wheel-circle {
+        width: 130px;
+        height: 130px;
+        font-size: 0.9rem;
+      }
+
+      .gap-select {
+        max-width: 130px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-title">Der demografische Wandel</div>
+        <div class="brand-subtitle">B2 – Zwei Aufgaben zum Thema Ungarn</div>
+      </div>
+      <button class="home-btn" id="homeButton">
+        <span>🏠</span>
+        <span>Startseite</span>
+      </button>
+    </div>
+
+    <!-- HOME -->
+    <div class="view" id="homeView">
+      <div class="section-header">
+        <div class="section-title">Wähle eine Aufgabe</div>
+        <div class="section-subtitle">
+          Aufgabe 1: mündliche Fragen. Aufgabe 2: Lückentext zum demografischen Wandel in Ungarn.
+        </div>
+      </div>
+      <div class="home-grid">
+        <div class="card" onclick="openView('qaView')">
+          <div>
+            <div class="card-title">Aufgabe 1 – Fragerad</div>
+            <div class="card-text">
+              8 Prüfungsfragen. Du beantwortest sie mündlich, dann siehst du Stichwörter und eine Musterantwort.
+            </div>
+          </div>
+          <div class="card-tag">
+            <span>🎯</span>
+            <span>mündliche Prüfung B2</span>
+          </div>
+        </div>
+        <div class="card" onclick="openView('lueckentextView')">
+          <div>
+            <div class="card-title">Aufgabe 2 – Lückentext</div>
+            <div class="card-text">
+              B2 Lückentext mit 19 Lücken. Wähle die passenden Begriffe aus dem Auswahlmenü.
+            </div>
+          </div>
+          <div class="card-tag">
+            <span>✏️</span>
+            <span>Wortschatz und Inhalt</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        Tipp: Aufgabe 1 für freies Sprechen, Aufgabe 2 für schriftliche Struktur und Fachvokabular.
+      </div>
+    </div>
+
+    <!-- AUFGABE 1 – FRAGERAD -->
+    <div class="view" id="qaView">
+      <div class="section-header">
+        <div class="section-title">Aufgabe 1 – Fragerad</div>
+        <div class="section-subtitle">
+          Drehe das Rad, beantworte die Frage, nutze dann Stichwörter und Musterantwort zur Verbesserung.
+        </div>
+      </div>
+
+      <div class="wheel-area">
+        <div class="wheel-circle" id="wheelLabel">
+          Frage drehen
+        </div>
+        <div class="info">
+          Es gibt 8 Fragen. In einer Runde erscheint jede Frage nur einmal. Nach der achten Frage bekommst du eine Rückmeldung.
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="badge inactive" id="badge">Keine Frage aktiv</div>
+        <div class="question-text" id="questionText">
+          Klicke auf das Rad oder auf „Neue Frage“, um zu starten.
+        </div>
+        <div class="hint">
+          Tipp: Antworte laut in ganzen Sätzen wie in der mündlichen Prüfung.
+        </div>
+      </div>
+
+      <div class="answer-card" id="answerCard">
+        <div class="answer-title">Lösungshilfen</div>
+        <div class="answer-text" id="keywordsBox" style="display:none;"></div>
+        <hr style="border:none;border-top:1px solid #bbf7d0;margin:6px 0 6px;display:none;" id="dividerLine">
+        <div class="answer-text" id="sampleBox" style="display:none;"></div>
+      </div>
+
+      <div class="buttons">
+        <button class="btn-primary" id="btnShowKeywords">Stichwörter anzeigen</button>
+        <button class="btn-secondary" id="btnShowSample">Musterantwort anzeigen</button>
+        <button class="btn-secondary" id="btnNewQuestion">Neue Frage</button>
+      </div>
+
+      <div class="footer">
+        Nach jeder Runde mit 8 Fragen kannst du eine neue Runde starten und alles wiederholen.
+      </div>
+    </div>
+
+    <!-- AUFGABE 2 – LÜCKENTEXT -->
+    <div class="view" id="lueckentextView">
+      <div class="section-header">
+        <div class="section-title">Aufgabe 2 – Lückentext B2</div>
+        <div class="section-subtitle">
+          Fülle die Lücken mit passenden Wörtern. Verwende die Begriffe aus der Auswahlliste. Jeder Begriff kann mehrmals verwendet werden.
+        </div>
+      </div>
+
+      <div class="lueckentext-box">
+        <p>
+          In Ungarn verändert sich die
+          <span class="gap-wrapper"><span class="luecke-label">1</span><select class="gap-select" data-index="0"></select></span>
+          seit vielen Jahren deutlich. Die Zahl der Einwohner sinkt kontinuierlich, weil die
+          <span class="gap-wrapper"><span class="luecke-label">2</span><select class="gap-select" data-index="1"></select></span>
+          sehr niedrig ist und gleichzeitig die
+          <span class="gap-wrapper"><span class="luecke-label">3</span><select class="gap-select" data-index="2"></select></span>
+          steigt. Viele junge Menschen verschieben die
+          <span class="gap-wrapper"><span class="luecke-label">4</span><select class="gap-select" data-index="3"></select></span>
+          auf später, unter anderem wegen hoher Wohnkosten, unsicherer wirtschaftlicher Lage und fehlender Kinderbetreuung.
+        </p>
+
+        <p>
+          Ein weiterer zentraler Faktor ist die starke
+          <span class="gap-wrapper"><span class="luecke-label">5</span><select class="gap-select" data-index="4"></select></span>
+          junger Menschen ins Ausland. Viele verlassen das Land, weil die
+          <span class="gap-wrapper"><span class="luecke-label">6</span><select class="gap-select" data-index="5"></select></span>
+          in Deutschland oder Österreich deutlich höher sind und sie dort bessere berufliche
+          <span class="gap-wrapper"><span class="luecke-label">7</span><select class="gap-select" data-index="6"></select></span>
+          sehen. Diese Auswanderung führt dazu, dass Ungarn jedes Jahr viele gut ausgebildete
+          <span class="gap-wrapper"><span class="luecke-label">8</span><select class="gap-select" data-index="7"></select></span>
+          verliert.
+        </p>
+
+        <p>
+          Diese Entwicklungen haben tiefgreifende Auswirkungen auf die Wirtschaft. In vielen Branchen fehlen junge
+          <span class="gap-wrapper"><span class="luecke-label">9</span><select class="gap-select" data-index="8"></select></span>
+          , besonders im Baugewerbe, in der Industrie, im Gesundheitswesen und in der IT. Gleichzeitig steigt der Bedarf an
+          <span class="gap-wrapper"><span class="luecke-label">10</span><select class="gap-select" data-index="9"></select></span>
+          , da ältere Menschen mehr medizinische Betreuung und Unterstützung benötigen. Das bestehende
+          <span class="gap-wrapper"><span class="luecke-label">11</span><select class="gap-select" data-index="10"></select></span>
+          ist dadurch stark belastet.
+        </p>
+
+        <p>
+          Auch das
+          <span class="gap-wrapper"><span class="luecke-label">12</span><select class="gap-select" data-index="11"></select></span>
+          gerät unter Druck. Es basiert auf dem Umlageverfahren, bei dem die arbeitende Generation die Renten der älteren Generationen finanziert. Wenn jedoch weniger Menschen arbeiten und mehr Menschen in Rente gehen, wird das System zunehmend instabil. Das Risiko von
+          <span class="gap-wrapper"><span class="luecke-label">13</span><select class="gap-select" data-index="12"></select></span>
+          steigt, besonders in strukturschwachen Gebieten.
+        </p>
+
+        <p>
+          Die regionalen Unterschiede werden ebenfalls größer. Während große Städte wie Budapest weiter wachsen und wirtschaftlich attraktiv bleiben, kämpfen viele
+          <span class="gap-wrapper"><span class="luecke-label">14</span><select class="gap-select" data-index="13"></select></span>
+          in Ostungarn mit Abwanderung und einem Mangel an Arbeitsplätzen. Schlechte
+          <span class="gap-wrapper"><span class="luecke-label">15</span><select class="gap-select" data-index="14"></select></span>
+          , fehlende moderne Arbeitsplätze und wenig
+          <span class="gap-wrapper"><span class="luecke-label">16</span><select class="gap-select" data-index="15"></select></span>
+          machen es für junge Menschen unattraktiv, dort zu bleiben.
+        </p>
+
+        <p>
+          Um den demografischen Wandel zu bewältigen, braucht Ungarn umfassende Reformen. Eine stärkere
+          <span class="gap-wrapper"><span class="luecke-label">17</span><select class="gap-select" data-index="16"></select></span>
+          könnte Familien entlasten und ihnen bessere Bedingungen bieten. Außerdem muss das
+          <span class="gap-wrapper"><span class="luecke-label">18</span><select class="gap-select" data-index="17"></select></span>
+          moderner werden, damit junge Menschen eine hochwertige Ausbildung erhalten. Ein weiterer Lösungsweg ist kontrollierte
+          <span class="gap-wrapper"><span class="luecke-label">19</span><select class="gap-select" data-index="18"></select></span>
+          , also die Anwerbung qualifizierter Arbeitskräfte aus dem Ausland.
+        </p>
+
+        <p style="margin-top: 6px; font-size: 0.82rem; color: #6b7280;">
+          Hinweis: Jede Lücke wird mit einem Begriff aus der Auswahlliste ausgefüllt.
+        </p>
+      </div>
+
+      <div class="buttons">
+        <button class="btn-primary" onclick="checkLueckentext()">Antworten prüfen</button>
+        <button class="btn-secondary" onclick="resetLueckentext()">Zurücksetzen</button>
+      </div>
+
+      <div class="status" id="ltStatus"></div>
+
+      <div class="footer">
+        Aufgabe 2 trainiert dein Fachvokabular und dein Verständnis des Textes.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Navigation */
+    const homeButton = document.getElementById("homeButton");
+    const homeView = document.getElementById("homeView");
+    const qaView = document.getElementById("qaView");
+    const lueckentextView = document.getElementById("lueckentextView");
+
+    function openView(id) {
+      homeView.style.display = "none";
+      qaView.style.display = "none";
+      lueckentextView.style.display = "none";
+      document.getElementById(id).style.display = "block";
+      homeButton.style.display = "inline-flex";
+    }
+
+    homeButton.addEventListener("click", () => {
+      homeView.style.display = "block";
+      qaView.style.display = "none";
+      lueckentextView.style.display = "none";
+      homeButton.style.display = "none";
+    });
+
+    /* AUFGABE 1 – FRAGERAD */
+
+    const questions = [
+      {
+        question: "Erkläre in eigenen Worten, was man unter demografischem Wandel in Ungarn versteht und welche aktuellen Entwicklungen besonders wichtig sind.",
+        keywords: `
+          <p><strong>Stichwörter:</strong></p>
+          <ul>
+            <li>Bevölkerung wird kleiner und älter</li>
+            <li>niedrige Geburtenrate</li>
+            <li>höhere Lebenserwartung</li>
+            <li>Auswanderung junger Menschen</li>
+            <li>Verlust von Fachkräften</li>
+          </ul>
+        `,
+        sample: `
+          <p>
+            Der demografische Wandel in Ungarn bedeutet, dass sich die Bevölkerungsstruktur stark verändert.
+            Die Bevölkerung wird kleiner, weil zu wenige Kinder geboren werden, und gleichzeitig wird sie älter,
+            weil die Menschen länger leben. Außerdem wandern viele junge Ungarn ins Ausland ab, um dort besser
+            bezahlte Arbeit zu finden. Dadurch verliert das Land nicht nur Einwohner, sondern auch gut ausgebildete Fachkräfte.
+          </p>
+        `
+      },
+      {
+        question: "Welche Hauptursachen gibt es für den Bevölkerungsrückgang in Ungarn und warum entscheiden sich viele junge Menschen für ein Leben im Ausland?",
+        keywords: `
+          <p><strong>Stichwörter:</strong></p>
+          <ul>
+            <li>niedrige Geburtenrate</li>
+            <li>spätere Familiengründung</li>
+            <li>unsichere Jobs, hohe Lebenshaltungskosten</li>
+            <li>höhere Löhne im Ausland</li>
+            <li>bessere Zukunftsperspektiven</li>
+            <li>schwache wirtschaftliche Lage in manchen Regionen</li>
+          </ul>
+        `,
+        sample: `
+          <p>
+            Für den Bevölkerungsrückgang in Ungarn gibt es mehrere Ursachen.
+            Erstens ist die Geburtenrate sehr niedrig, weil viele junge Menschen später eine Familie gründen,
+            zum Beispiel wegen unsicherer Jobs und hoher Lebenshaltungskosten.
+            Zweitens spielt die Auswanderung eine große Rolle. Viele junge Ungarn gehen nach Deutschland oder Österreich,
+            weil die Löhne dort deutlich höher sind und sie bessere Zukunftsperspektiven sehen.
+            Drittens ist die wirtschaftliche Lage in einigen Regionen schwach, was die Abwanderung zusätzlich verstärkt.
+          </p>
+        `
+      },
+      {
+        question: "Warum gerät das ungarische Rentensystem durch den demografischen Wandel unter Druck?",
+        keywords: `
+          <p><strong>Stichwörter:</strong></p>
+          <ul>
+            <li>Umlageverfahren</li>
+            <li>weniger Beitragszahler</li>
+            <li>mehr Rentner</li>
+            <li>finanzielles Ungleichgewicht</li>
+            <li>Druck auf das Rentensystem</li>
+          </ul>
+        `,
+        sample: `
+          <p>
+            Das ungarische Rentensystem basiert auf dem Umlageverfahren.
+            Die arbeitende Generation finanziert mit ihren Beiträgen die Renten der älteren Generation.
+            Wenn jedoch immer weniger Menschen arbeiten und gleichzeitig mehr Menschen Rente beziehen,
+            entsteht ein Ungleichgewicht. Es gibt zu wenige Beitragszahler und zu viele Rentner.
+            Dadurch wird das System instabil und die Finanzierung der Renten wird langfristig schwieriger.
+          </p>
+        `
+      },
+      {
+        question: "Welche Auswirkungen hat der demografische Wandel auf den Arbeitsmarkt und auf die ungarische Wirtschaft?",
+        keywords: `
+          <p><strong>Stichwörter:</strong></p>
+          <ul>
+            <li>Arbeitskräftemangel</li>
+            <li>Fachkräfte wandern aus</li>
+            <li>viele Renteneintritte</li>
+            <li>Industrie, Bau, Gesundheit, IT betroffen</li>
+            <li>geringeres Wachstum, weniger Steuereinnahmen</li>
+            <li>höhere Sozialausgaben</li>
+          </ul>
+        `,
+        sample: `
+          <p>
+            Der demografische Wandel führt dazu, dass in Ungarn weniger Arbeitskräfte zur Verfügung stehen.
+            Viele gut ausgebildete Fachkräfte verlassen das Land, und gleichzeitig gehen viele ältere Menschen in Rente.
+            In wichtigen Branchen wie Industrie, Bau, Gesundheit und IT fehlen Mitarbeiter.
+            Wenn zu wenige Menschen arbeiten, sinkt die Produktivität und das Wirtschaftswachstum verlangsamt sich.
+            Außerdem erhält der Staat weniger Steuereinnahmen, muss aber mehr Geld für Renten und Sozialleistungen ausgeben.
+          </p>
+        `
+      },
+      {
+        question: "Wie verändert der demografische Wandel das Gesundheitssystem und das Leben in der Gesellschaft?",
+        keywords: `
+          <p><strong>Stichwörter:</strong></p>
+          <ul>
+            <li>mehr ältere Menschen</li>
+            <li>steigende Gesundheitskosten</li>
+            <li>Mangel an Pflegepersonal und Ärzten</li>
+            <li>Dörfer überaltern</li>
+            <li>Schließung von Schulen und Geschäften</li>
+            <li>größere Unterschiede zwischen Stadt und Land</li>
+          </ul>
+        `,
+        sample: `
+          <p>
+            Weil die Bevölkerung älter wird, brauchen mehr Menschen medizinische Betreuung, Medikamente und Pflege.
+            Dadurch steigen die Kosten im Gesundheitssystem. Gleichzeitig fehlen Pflegepersonal und Ärzte,
+            da viele junge Fachkräfte ins Ausland gehen.
+            In der Gesellschaft führt der demografische Wandel dazu, dass es in vielen Dörfern fast nur noch ältere Menschen gibt.
+            Schulen und Geschäfte müssen schließen und die Unterschiede zwischen Stadt und Land werden größer.
+          </p>
+        `
+      },
+      {
+        question: "Welche regionalen Unterschiede gibt es innerhalb Ungarns im Zusammenhang mit dem demografischen Wandel?",
+        keywords: `
+          <p><strong>Stichwörter:</strong></p>
+          <ul>
+            <li>Budapest und Westungarn: mehr Arbeitsplätze, Wachstum</li>
+            <li>Ostungarn und ländliche Räume: Bevölkerungsrückgang</li>
+            <li>Regionen werden älter und ärmer</li>
+            <li>schwache Infrastruktur</li>
+            <li>wenige moderne Arbeitsplätze</li>
+            <li>Abwanderung junger Menschen</li>
+          </ul>
+        `,
+        sample: `
+          <p>
+            In Ungarn entwickeln sich die Regionen sehr unterschiedlich.
+            Rund um Budapest und in Westungarn gibt es mehr Arbeitsplätze und wirtschaftliches Wachstum,
+            deshalb ziehen viele junge Menschen dorthin.
+            In Ostungarn und in ländlichen Gebieten sinkt die Bevölkerungszahl dagegen jedes Jahr.
+            Diese Regionen werden älter, ärmer und verlieren an Bedeutung.
+            Schlechte Infrastruktur und wenige moderne Arbeitsplätze verstärken diese Entwicklung.
+          </p>
+        `
+      },
+      {
+        question: "Welche Maßnahmen könnten helfen, die negativen Folgen des demografischen Wandels in Ungarn zu verringern?",
+        keywords: `
+          <p><strong>Stichwörter:</strong></p>
+          <ul>
+            <li>bessere Familienpolitik</li>
+            <li>mehr Kinderbetreuung, finanzielle Unterstützung</li>
+            <li>modernes Bildungssystem</li>
+            <li>höhere Löhne, bessere Bedingungen</li>
+            <li>Förderung ländlicher Regionen</li>
+          </ul>
+        `,
+        sample: `
+          <p>
+            Um die Folgen des demografischen Wandels zu verringern, braucht Ungarn eine langfristige Strategie.
+            Wichtige Maßnahmen wären eine bessere Familienpolitik mit mehr Kinderbetreuung und finanzieller Unterstützung,
+            damit junge Menschen Familie und Beruf besser verbinden können.
+            Außerdem sollte das Bildungssystem moderner werden, damit Jugendliche gute Chancen auf dem Arbeitsmarkt haben
+            und nicht ins Ausland gehen müssen.
+            Zusätzlich wären höhere Löhne, bessere Arbeitsbedingungen und gezielte Unterstützung ländlicher Regionen wichtig.
+          </p>
+        `
+      },
+      {
+        question: "Formuliere ein persönliches Fazit dazu, wie Ungarn mit dem demografischen Wandel umgehen sollte.",
+        keywords: `
+          <p><strong>Stichwörter:</strong></p>
+          <ul>
+            <li>große, aber lösbare Herausforderung</li>
+            <li>Investitionen in Familien, Bildung, Löhne</li>
+            <li>Anpassung von Renten- und Gesundheitssystem</li>
+            <li>gute Zukunftsperspektiven im Land</li>
+            <li>Solidarität zwischen den Generationen</li>
+          </ul>
+        `,
+        sample: `
+          <p>
+            Meiner Meinung nach ist der demografische Wandel eine große, aber lösbare Herausforderung für Ungarn.
+            Der Staat sollte rechtzeitig in Familien, Bildung und faire Löhne investieren, damit junge Menschen im Land bleiben wollen.
+            Gleichzeitig müssen Renten- und Gesundheitssystem an die alternde Gesellschaft angepasst werden.
+            Wenn es gelingt, gute Zukunftsperspektiven zu schaffen und Solidarität zwischen den Generationen zu fördern,
+            kann der demografische Wandel auch eine Chance sein, das Land moderner und gerechter zu machen.
+          </p>
+        `
+      }
+    ];
+
+    let currentIndex = null;
+    let questionsOrder = [];
+    let roundPosition = 0;
+    let isSpinning = false;
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    function initQuestionsOrder() {
+      questionsOrder = [];
+      for (let i = 0; i < questions.length; i++) {
+        questionsOrder.push(i);
+      }
+      shuffle(questionsOrder);
+      roundPosition = 0;
+    }
+
+    function playBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = "square";
+        osc.frequency.value = 650;
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        const now = ctx.currentTime;
+
+        // több rövid „kattogás” ~2 s alatt
+        for (let i = 0; i < 8; i++) {
+          const start = now + i * 0.25;
+          gain.gain.setValueAtTime(0.0, start);
+          gain.gain.linearRampToValueAtTime(0.2, start + 0.03);
+          gain.gain.linearRampToValueAtTime(0.0, start + 0.09);
+        }
+
+        osc.start(now);
+        osc.stop(now + 2.2);
+      } catch (e) {
+        // nincs AudioContext -> csend
+      }
+    }
+
+    function spinQuestion() {
+      if (isSpinning) return;
+
+      const badge = document.getElementById("badge");
+      const qText = document.getElementById("questionText");
+      const answerCard = document.getElementById("answerCard");
+      const keywordsBox = document.getElementById("keywordsBox");
+      const sampleBox = document.getElementById("sampleBox");
+      const divider = document.getElementById("dividerLine");
+      const wheel = document.getElementById("wheelLabel");
+
+      // Runde fertig?
+      if (roundPosition >= questionsOrder.length) {
+        badge.textContent = "Runde beendet";
+        badge.classList.remove("inactive");
+        qText.innerHTML =
+          "Du hast alle 8 Fragen in dieser Runde gesehen. Herzlichen Glückwunsch! 🎉<br>Möchtest du noch eine Runde? Klicke noch einmal auf das Rad oder auf „Neue Frage“.";
+        answerCard.style.display = "none";
+        keywordsBox.style.display = "none";
+        sampleBox.style.display = "none";
+        keywordsBox.innerHTML = "";
+        sampleBox.innerHTML = "";
+        divider.style.display = "none";
+        currentIndex = null;
+
+        initQuestionsOrder();
+        playBeep();
+        return;
+      }
+
+      isSpinning = true;
+
+      // UI: „sucht Frage…”
+      badge.textContent = "Frage wird ausgewählt …";
+      badge.classList.remove("inactive");
+      qText.textContent = "Das Rad dreht sich, die nächste Frage wird ausgewählt. Bereite deine Antwort vor …";
+
+      answerCard.style.display = "none";
+      keywordsBox.style.display = "none";
+      sampleBox.style.display = "none";
+      keywordsBox.innerHTML = "";
+      sampleBox.innerHTML = "";
+      divider.style.display = "none";
+
+      wheel.textContent = "…";
+      wheel.style.transform = "scale(1.08)";
+
+      playBeep();
+
+      // Pörgetés animáció: különböző Frageszámok
+      const spinDuration = 2000;
+      const step = 130;
+      let elapsed = 0;
+
+      const spinInterval = setInterval(() => {
+        elapsed += step;
+        const randIndex = questionsOrder[Math.floor(Math.random() * questionsOrder.length)];
+        wheel.textContent = "Frage " + (randIndex + 1);
+        if (elapsed >= spinDuration) {
+          clearInterval(spinInterval);
+
+          const newIndex = questionsOrder[roundPosition];
+          roundPosition += 1;
+          currentIndex = newIndex;
+          const q = questions[newIndex];
+
+          wheel.textContent = "Frage " + (newIndex + 1);
+          wheel.style.transform = "scale(1)";
+          badge.textContent = "Aktive Frage " + (newIndex + 1);
+          badge.classList.remove("inactive");
+          qText.textContent = q.question;
+
+          isSpinning = false;
+        }
+      }, step);
+    }
+
+    function showKeywords() {
+      if (currentIndex === null || isSpinning) return;
+      const q = questions[currentIndex];
+      const answerCard = document.getElementById("answerCard");
+      const keywordsBox = document.getElementById("keywordsBox");
+      keywordsBox.innerHTML = q.keywords;
+      keywordsBox.style.display = "block";
+      document.getElementById("dividerLine").style.display =
+        document.getElementById("sampleBox").style.display === "block" ? "block" : "none";
+      answerCard.style.display = "block";
+    }
+
+    function showSample() {
+      if (currentIndex === null || isSpinning) return;
+      const q = questions[currentIndex];
+      const answerCard = document.getElementById("answerCard");
+      const sampleBox = document.getElementById("sampleBox");
+      sampleBox.innerHTML = q.sample;
+      sampleBox.style.display = "block";
+      const divider = document.getElementById("dividerLine");
+      const keywordsVisible = document.getElementById("keywordsBox").style.display === "block";
+      divider.style.display = keywordsVisible ? "block" : "none";
+      answerCard.style.display = "block";
+    }
+
+    document.getElementById("wheelLabel").addEventListener("click", spinQuestion);
+    document.getElementById("btnNewQuestion").addEventListener("click", spinQuestion);
+    document.getElementById("btnShowKeywords").addEventListener("click", showKeywords);
+    document.getElementById("btnShowSample").addEventListener("click", showSample);
+
+    /* AUFGABE 2 – LÜCKENTEXT */
+
+    const ltWords = [
+      "Bevölkerung",
+      "Geburtenrate",
+      "Lebenserwartung",
+      "Familiengründung",
+      "Abwanderung",
+      "Löhne",
+      "Perspektiven",
+      "Fachkräfte",
+      "Arbeitskräfte",
+      "Pflegepersonal",
+      "Gesundheitssystem",
+      "Rentensystem",
+      "Altersarmut",
+      "ländliche Gebiete",
+      "Infrastruktur",
+      "Zukunftschancen",
+      "Familienpolitik",
+      "Bildungssystem",
+      "Migration"
+    ];
+
+    const ltAnswers = [
+      "Bevölkerung",        // 1
+      "Geburtenrate",       // 2
+      "Lebenserwartung",    // 3
+      "Familiengründung",   // 4
+      "Abwanderung",        // 5
+      "Löhne",              // 6
+      "Perspektiven",       // 7
+      "Fachkräfte",         // 8
+      "Arbeitskräfte",      // 9
+      "Pflegepersonal",     // 10
+      "Gesundheitssystem",  // 11
+      "Rentensystem",       // 12
+      "Altersarmut",        // 13
+      "ländliche Gebiete",  // 14
+      "Infrastruktur",      // 15
+      "Zukunftschancen",    // 16
+      "Familienpolitik",    // 17
+      "Bildungssystem",     // 18
+      "Migration"           // 19
+    ];
+
+    function initLueckentext() {
+      const selects = document.querySelectorAll(".gap-select");
+
+      const shuffled = ltWords.slice();
+      shuffle(shuffled);
+
+      selects.forEach(select => {
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "– wählen –";
+        select.appendChild(placeholder);
+
+        shuffled.forEach(word => {
+          const opt = document.createElement("option");
+          opt.value = word;
+          opt.textContent = word;
+          select.appendChild(opt);
+        });
+      });
+    }
+
+    function checkLueckentext() {
+      const selects = document.querySelectorAll(".gap-select");
+      let correctCount = 0;
+      const total = ltAnswers.length;
+
+      selects.forEach(select => {
+        const index = parseInt(select.getAttribute("data-index"), 10);
+        const wrapper = select.parentElement;
+        wrapper.classList.remove("correct", "wrong");
+
+        const user = select.value;
+        const solution = ltAnswers[index];
+
+        if (!user) {
+          return;
+        }
+
+        if (user === solution) {
+          wrapper.classList.add("correct");
+          correctCount += 1;
+        } else {
+          wrapper.classList.add("wrong");
+        }
+      });
+
+      const status = document.getElementById("ltStatus");
+
+      if (correctCount === 0) {
+        status.textContent = "Noch keine passende Lösung gefunden. Versuche es weiter.";
+        status.classList.remove("ok");
+        status.classList.add("bad");
+      } else if (correctCount < total) {
+        status.textContent = correctCount + " von " + total + " Lücken sind korrekt ausgefüllt.";
+        status.classList.remove("bad");
+        status.classList.add("ok");
+      } else {
+        status.textContent = "Super, alle 19 Lücken sind korrekt ausgefüllt. Sehr gut gemacht!";
+        status.classList.remove("bad");
+        status.classList.add("ok");
+      }
+    }
+
+    function resetLueckentext() {
+      const selects = document.querySelectorAll(".gap-select");
+      selects.forEach(select => {
+        select.value = "";
+        const wrapper = select.parentElement;
+        wrapper.classList.remove("correct", "wrong");
+      });
+      const status = document.getElementById("ltStatus");
+      status.textContent = "";
+      status.classList.remove("ok", "bad");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initQuestionsOrder();
+      initLueckentext();
+    });
+  </script>
+</body>
+</html>
